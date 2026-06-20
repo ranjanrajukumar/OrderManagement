@@ -1,0 +1,90 @@
+﻿@model OrderManagement.Models.OrderHeader
+
+<h2>Create Order</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+        <label>Customer Name</label>
+        <input asp-for="CustomerName" class="form-control" />
+        <span asp-validation-for="CustomerName"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Mobile No</label>
+        <input asp-for="MobileNo" class="form-control" />
+        <span asp-validation-for="MobileNo"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Item Count</label>
+        <input id="ItemCount"
+               asp-for="ItemCount"
+               class="form-control" />
+    </div>
+
+    <button type="button"
+            id="GenerateRows"
+            class="btn btn-info">
+        Generate Items
+    </button>
+
+    <hr />
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Item Name</th>
+                <th>Qty</th>
+                <th>Rate</th>
+            </tr>
+        </thead>
+        <tbody id="itemRows">
+        </tbody>
+    </table>
+
+    <button type="submit"
+            class="btn btn-success">
+        Save
+    </button>
+
+</form>
+
+@section Scripts
+{
+    <script>
+
+        $("#GenerateRows").click(function () {
+
+            let count = $("#ItemCount").val();
+
+            $("#itemRows").html("");
+
+            for(let i=0;i<count;i++)
+            {
+                $("#itemRows").append(`
+                <tr>
+                    <td>
+                        <input name="OrderItems[${i}].ItemName"
+                               class="form-control"/>
+                    </td>
+
+                    <td>
+                        <input name="OrderItems[${i}].Quantity"
+                               class="form-control"/>
+                    </td>
+
+                    <td>
+                        <input name="OrderItems[${i}].Rate"
+                               class="form-control"/>
+                    </td>
+                </tr>
+                `);
+            }
+
+        });
+
+    </script>
+}

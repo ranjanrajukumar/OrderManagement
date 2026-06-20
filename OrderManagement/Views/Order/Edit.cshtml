@@ -1,0 +1,81 @@
+﻿@model OrderManagement.Models.OrderHeader
+
+@{
+    var items = Model.OrderItems?.ToList() ?? new List<OrderManagement.Models.OrderItem>();
+}
+
+<h2>Edit Order</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="OrderId" />
+
+    <div class="mb-3">
+        <label>Customer Name</label>
+        <input asp-for="CustomerName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Mobile No</label>
+        <input asp-for="MobileNo" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Item Count</label>
+        <input asp-for="ItemCount" class="form-control" />
+    </div>
+
+    <h4>Items</h4>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Item Name</th>
+                <th>Quantity</th>
+                <th>Rate</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (int i = 0; i < items.Count; i++)
+            {
+                <tr>
+                    <td>
+                        <input type="hidden"
+                               name="OrderItems[@i].ItemId"
+                               value="@items[i].ItemId" />
+
+                        <input type="hidden"
+                               name="OrderItems[@i].OrderId"
+                               value="@items[i].OrderId" />
+
+                        <input type="text"
+                               name="OrderItems[@i].ItemName"
+                               value="@items[i].ItemName"
+                               class="form-control" />
+                    </td>
+
+                    <td>
+                        <input type="number"
+                               name="OrderItems[@i].Quantity"
+                               value="@items[i].Quantity"
+                               class="form-control" />
+                    </td>
+
+                    <td>
+                        <input type="number"
+                               step="0.01"
+                               name="OrderItems[@i].Rate"
+                               value="@items[i].Rate"
+                               class="form-control" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <button type="submit" class="btn btn-success">
+        Update
+    </button>
+
+</form>
